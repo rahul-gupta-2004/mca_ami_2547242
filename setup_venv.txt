@@ -1,0 +1,7 @@
+python3 -m venv mca_ami_venv
+
+source mca_ami_venv/bin/activate
+
+pip install ...
+
+deactivate

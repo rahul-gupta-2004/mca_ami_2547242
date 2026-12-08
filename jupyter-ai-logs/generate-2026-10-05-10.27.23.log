@@ -1,0 +1,42 @@
+Traceback (most recent call last):
+  File "/home/rahul/Documents/christ/mca/sem-5/ami/mca_ami_venv/lib/python3.12/site-packages/langchain_core/output_parsers/pydantic.py", line 28, in _parse_obj
+    return self.pydantic_object.model_validate(obj)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rahul/Documents/christ/mca/sem-5/ami/mca_ami_venv/lib/python3.12/site-packages/pydantic/main.py", line 732, in model_validate
+    return cls.__pydantic_validator__.validate_python(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+pydantic_core._pydantic_core.ValidationError: 1 validation error for Outline
+sections.2.content
+  Field required [type=missing, input_value={'title': 'Example Code'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.13/v/missing
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/rahul/Documents/christ/mca/sem-5/ami/mca_ami_venv/lib/python3.12/site-packages/jupyter_ai/chat_handlers/base.py", line 226, in on_message
+    await self.process_message(message)
+  File "/home/rahul/Documents/christ/mca/sem-5/ami/mca_ami_venv/lib/python3.12/site-packages/jupyter_ai/chat_handlers/generate.py", line 301, in process_message
+    final_path = await self._generate_notebook(prompt=message.body)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rahul/Documents/christ/mca/sem-5/ami/mca_ami_venv/lib/python3.12/site-packages/jupyter_ai/chat_handlers/generate.py", line 276, in _generate_notebook
+    outline = await generate_outline(prompt, llm=self.llm, verbose=True)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rahul/Documents/christ/mca/sem-5/ami/mca_ami_venv/lib/python3.12/site-packages/jupyter_ai/chat_handlers/generate.py", line 57, in generate_outline
+    outline = parser.parse(outline)
+              ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rahul/Documents/christ/mca/sem-5/ami/mca_ami_venv/lib/python3.12/site-packages/langchain_core/output_parsers/pydantic.py", line 81, in parse
+    return super().parse(text)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/home/rahul/Documents/christ/mca/sem-5/ami/mca_ami_venv/lib/python3.12/site-packages/langchain_core/output_parsers/json.py", line 96, in parse
+    return self.parse_result([Generation(text=text)])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rahul/Documents/christ/mca/sem-5/ami/mca_ami_venv/lib/python3.12/site-packages/langchain_core/output_parsers/pydantic.py", line 66, in parse_result
+    return self._parse_obj(json_object)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rahul/Documents/christ/mca/sem-5/ami/mca_ami_venv/lib/python3.12/site-packages/langchain_core/output_parsers/pydantic.py", line 35, in _parse_obj
+    raise self._parser_exception(e, obj) from e
+langchain_core.exceptions.OutputParserException: Failed to parse Outline from completion {"description": "This notebook outlines the steps to suppress warnings in Keras when working with a model's input shape.", "sections": [{"title": "Introduction", "content": "The purpose of this notebook is to demonstrate how to suppress warnings in the Keras library while working with a model's input shape. These warnings are common and can sometimes clutter the output, making it difficult to focus on the actual error or information."}, {"title": "Supressing Warnings", "content": "The `warnings.warn` function is used to display warning messages. To suppress these warnings during the execution of your code, you can use the `warnings.filterwarnings` function with a specified action (e.g., 'ignore') for the relevant category. Here's how you can implement this in Keras:"}, {"title": "Example Code"}]}. Got: 1 validation error for Outline
+sections.2.content
+  Field required [type=missing, input_value={'title': 'Example Code'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.13/v/missing
+For troubleshooting, visit: https://python.langchain.com/docs/troubleshooting/errors/OUTPUT_PARSING_FAILURE 
